@@ -54,6 +54,7 @@ struct BotBody: Shape {
     }
 }
 
+/// OTTO's placeholder logo: the plain wordmark. Keeps the old avatar's parameters so every caller still compiles.
 struct NotchBot: View {
     var kind: String
     var color: String
@@ -64,19 +65,14 @@ struct NotchBot: View {
     var blink: Bool
 
     var body: some View {
-        let white = color != "black"
-        let body = white ? Color.white : Color(white: 0.16)
-        let eye = white ? Color.black : Color.white
-        let eyeH = size * (alert ? 0.34 : 0.27) * (blink ? 0.12 : 1)
-        ZStack {
-            BotBody(kind: kind).fill(body)
-            if !white { BotBody(kind: kind).stroke(Color.white.opacity(0.35), lineWidth: 1) }
-            HStack(spacing: size * 0.17) {
-                Capsule().fill(eye).frame(width: size * 0.11, height: eyeH)
-                Capsule().fill(eye).frame(width: size * 0.11, height: eyeH)
-            }
-            .offset(x: look.width * size * 0.1, y: look.height * size * 0.06 - size * 0.02)
-        }
-        .frame(width: size, height: size)
+        let font = max(8.5, size * 0.46)
+        Text("OTTO")
+            .font(.system(size: font, weight: .semibold))
+            .tracking(font * 0.32)
+            .padding(.leading, font * 0.32)
+            .foregroundStyle(Island.ink)
+            .fixedSize()
+            .frame(height: size)
+            .accessibilityLabel("OTTO")
     }
 }

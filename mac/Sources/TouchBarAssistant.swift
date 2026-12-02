@@ -18,7 +18,7 @@ private final class CatcherPanel: NSPanel {
 
 private final class BarText: NSView {
     var text = "" { didSet { if text != oldValue { needsDisplay = true } } }
-    var placeholder = "Napisz do Concierge"
+    var placeholder = "Napisz do OTTO"
     var caret = true { didSet { if caret != oldValue { needsDisplay = true } } }
     var status = "" { didSet { if status != oldValue { needsDisplay = true } } }
     private let font = NSFont.systemFont(ofSize: 15, weight: .medium)

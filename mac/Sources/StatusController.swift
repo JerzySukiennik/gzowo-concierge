@@ -18,7 +18,7 @@ import AppKit
             button.target = self
             button.action = #selector(clicked(_:))
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])
-            button.toolTip = "Concierge"
+            button.toolTip = "OTTO"
         }
         redraw()
     }
@@ -40,7 +40,7 @@ import AppKit
             t.invalidate(); animator = nil
         }
         redraw()
-        var tip = "Concierge"
+        var tip = "OTTO"
         if !next.online { tip += ": host nie odpowiada" }
         else if next.pending > 0 { tip += ": czeka na zgodę (\(next.pending))" }
         else if next.busy { tip += ": pracuje" }
@@ -94,12 +94,12 @@ import AppKit
         menu.addItem(statsItem)
         menu.addItem(.separator())
         menu.addItem(item("Nowa rozmowa", "square.and.pencil", #selector(AppDelegate.newThread), "n"))
-        menu.addItem(item("Otwórz Concierge", "macwindow", #selector(AppDelegate.openWindow), "o"))
+        menu.addItem(item("Otwórz okno", "macwindow", #selector(AppDelegate.openWindow), "o"))
         menu.addItem(item("Rozmowa na żywo", "waveform", #selector(AppDelegate.openLive), "l"))
         menu.addItem(item("Ustawienia", "gearshape", #selector(AppDelegate.openSettings), ","))
         menu.addItem(.separator())
         menu.addItem(item("Przeładuj", "arrow.clockwise", #selector(AppDelegate.reload), "r"))
-        menu.addItem(item("Zakończ Concierge", "power", #selector(NSApplication.terminate(_:)), "q", target: NSApp))
+        menu.addItem(item("Zakończ wyspę", "power", #selector(NSApplication.terminate(_:)), "q", target: NSApp))
         return menu
     }
 

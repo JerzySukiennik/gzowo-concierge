@@ -27,7 +27,12 @@ enum Island {
     static let close = Animation.spring(response: 0.34, dampingFraction: 0.92)
     static let morph = Animation.spring(response: 0.4, dampingFraction: 0.72)
     static let hover = Animation.spring(response: 0.3, dampingFraction: 0.6)
-    static let amber = Color(red: 1, green: 0.72, blue: 0.28)
+    static let amber = Color(red: 0.96, green: 0.60, blue: 0.52)
+    static let coral = Color(red: 0.925, green: 0.502, blue: 0.408)
+    static let violet = Color(red: 0.690, green: 0.376, blue: 0.886)
+    static let blush = Color(red: 1.0, green: 0.769, blue: 0.863)
+    static let ink = Color(red: 0.957, green: 0.953, blue: 0.965)
+    static let tagline = "On Top of Things, Obviously"
     static let error = Color(red: 1, green: 0.45, blue: 0.43)
 }
 
@@ -62,6 +67,16 @@ struct NotchView: View {
         .clipShape(shape)
         .background(alignment: .top) {
             shape.fill(Color.black)
+                .overlay {
+                    LinearGradient(stops: [
+                        .init(color: Island.coral.opacity(0.85), location: 0),
+                        .init(color: Island.blush.opacity(0.22), location: 0.5),
+                        .init(color: Island.violet.opacity(0.85), location: 1),
+                    ], startPoint: .leading, endPoint: .trailing)
+                    .mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black.opacity(m.expanded ? 0.5 : 0.8), location: 1)], startPoint: .top, endPoint: .bottom))
+                    .clipShape(shape)
+                    .allowsHitTesting(false)
+                }
                 .shadow(color: .black.opacity(m.expanded ? 0.42 : (m.transient || m.primary == .peek ? 0.22 : 0)), radius: m.expanded ? 22 : 9, y: m.expanded ? 10 : 3)
                 .frame(width: size.width, height: size.height)
         }
@@ -74,11 +89,11 @@ struct NotchView: View {
             }
         }
         .contextMenu {
-            Button("Otwórz Concierge") { m.openApp() }
+            Button("Otwórz okno") { m.openApp() }
             Button("Rozmowa na żywo") { m.openLive() }
             Button("Ustawienia") { m.openSettings() }
             Divider()
-            Button("Zakończ Concierge") { m.quitApp() }
+            Button("Zakończ wyspę") { m.quitApp() }
         }
         .animation(Island.morph, value: m.primary)
         .animation(Island.morph, value: m.secondary)
@@ -123,10 +138,9 @@ struct NotchView: View {
     }
 
     private var idleCompact: some View {
-        HStack(spacing: 8) {
+        ZStack {
             bot(m.hovering ? 21 : 19)
-            Spacer(minLength: 0)
-            statusGlyph
+            HStack { Spacer(minLength: 0); statusGlyph }
         }
         .padding(.horizontal, side + 2)
         .frame(maxHeight: .infinity)
@@ -383,12 +397,11 @@ struct NotchView: View {
 
     private var header: some View {
         HStack(spacing: 12) {
-            bot(34)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Concierge").font(.system(size: 14, weight: .semibold)).foregroundStyle(.white)
+            VStack(alignment: .leading, spacing: 4) {
+                bot(28)
                 HStack(spacing: 6) {
                     statusDot
-                    Text(m.status).font(.system(size: 11.5)).foregroundStyle(.white.opacity(0.6))
+                    Text(m.status == "Gotowy" ? Island.tagline : m.status).font(.system(size: 11.5)).foregroundStyle(.white.opacity(0.6))
                     if !m.nextEventLine.isEmpty && m.soonEvent == nil {
                         Text("·").foregroundStyle(.white.opacity(0.3))
                         Text("Następne: \(m.nextEventLine)").font(.system(size: 11.5)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
@@ -398,7 +411,7 @@ struct NotchView: View {
             Spacer(minLength: 8)
             localToggle
             if !m.localActive { roundButton("waveform", "Rozmowa na żywo") { m.openLive() }.transition(.scale(scale: 0.6).combined(with: .opacity)) }
-            roundButton("macwindow", "Otwórz Concierge") { m.openApp() }
+            roundButton("macwindow", "Otwórz okno") { m.openApp() }
         }
         .animation(Island.morph, value: m.localActive)
         .contentShape(Rectangle())
@@ -539,11 +552,11 @@ struct NotchView: View {
         HStack(spacing: 8) {
             HStack(spacing: 8) {
                 if m.agentMode { Image(systemName: "cursorarrow.click.2").font(.system(size: 11, weight: .semibold)).foregroundStyle(.white.opacity(0.6)).transition(.scale.combined(with: .opacity)) }
-                TextField(m.agentMode ? "Co mam zrobić na ekranie?" : (m.localActive ? "Napisz, odpowiem bez internetu" : "Napisz do Concierge"), text: $m.text)
+                TextField(m.agentMode ? "Co mam zrobić na ekranie?" : (m.localActive ? "Napisz, odpowiem bez internetu" : "Napisz do OTTO"), text: $m.text)
                     .textFieldStyle(.plain).font(.system(size: 13.5)).foregroundStyle(.white)
                     .focused($focused)
                     .onSubmit { m.send() }
-                    .accessibilityLabel("Napisz do Concierge")
+                    .accessibilityLabel("Napisz do OTTO")
             }
             .padding(.horizontal, 15).frame(height: 36)
             .background(Color.white.opacity(focused ? 0.13 : 0.09), in: Capsule())

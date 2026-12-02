@@ -251,13 +251,12 @@ private struct MainPage: View {
 
     private var header: some View {
         HStack(spacing: 11) {
-            NotchBot(kind: hub.avatar, color: "white", size: 30, busy: false, alert: false, look: .zero, blink: false)
-            VStack(alignment: .leading, spacing: 1) {
-                Text("Concierge").font(.system(size: 14, weight: .semibold)).foregroundStyle(ink)
+            VStack(alignment: .leading, spacing: 3) {
+                NotchBot(kind: hub.avatar, color: "white", size: 28, busy: false, alert: false, look: .zero, blink: false)
                 Text(hub.hostLine).font(.system(size: 11.5)).foregroundStyle(.white.opacity(0.55))
             }
             Spacer()
-            CircleButton(symbol: "macwindow", effect: .up, help: "Otwórz Concierge") { hub.close(); hub.openApp() }
+            CircleButton(symbol: "macwindow", effect: .up, help: "Otwórz okno") { hub.close(); hub.openApp() }
             CircleButton(symbol: "gearshape", effect: .rotate, help: "Ustawienia") { hub.close(); hub.openSettings() }
         }
     }
